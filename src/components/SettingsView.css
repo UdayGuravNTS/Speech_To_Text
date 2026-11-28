@@ -1,0 +1,401 @@
+/* SettingsView.css — VoxAI Studio Settings Workspace */
+
+.settings-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (max-width: 920px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.settings-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 1.45rem;
+  box-shadow: var(--shadow-sm), var(--inner-highlight);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.settings-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.settings-card-title {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.settings-card-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.14rem;
+}
+
+/* Profile Card */
+.profile-block {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.profile-avatar-lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-purple);
+}
+
+.profile-readonly {
+  min-width: 0;
+}
+
+.profile-name {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-email {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+  margin-top: 0.12rem;
+}
+
+.profile-role-badge {
+  display: inline-block;
+  margin-top: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+}
+
+.profile-edit-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.settings-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.75rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.83rem;
+}
+
+.settings-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.settings-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.settings-btn-outline {
+  height: 34px;
+  padding: 0 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-btn-outline:hover {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+/* Preferences */
+.pref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.pref-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pref-select {
+  min-width: 170px;
+  height: 36px;
+  padding: 0 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pref-key-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.pref-key-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.pref-env-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: var(--mint-bg);
+  color: var(--mint-text);
+  border: 1px solid var(--mint-border);
+}
+
+.key-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.key-input-wrap .settings-input {
+  padding-right: 2.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.key-eye-btn {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 0.25rem;
+}
+
+/* Visual Theme Selector Cards */
+.theme-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.theme-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.68rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.theme-choice-btn--active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* Color Accent Theme Swatches */
+.accent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.accent-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.accent-choice-btn--active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.accent-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.swatch--azure { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.swatch--aurora { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+.swatch--rose { background: linear-gradient(135deg, #f43f5e, #be123c); }
+.swatch--gold { background: linear-gradient(135deg, #f59e0b, #b45309); }
+
+/* Audio Settings */
+.audio-device-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.audio-device-row .pref-select {
+  max-width: 100%;
+  width: 100%;
+  height: 40px;
+}
+
+.audio-wave-preview {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 48px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 11px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+}
+
+.audio-wave-preview span {
+  flex: 1;
+  border-radius: 999px;
+  background: var(--wave-gradient);
+  opacity: 0.78;
+}
+
+.audio-wave-preview span:nth-child(odd) { height: 14px; }
+.audio-wave-preview span:nth-child(3n) { height: 28px; }
+.audio-wave-preview span:nth-child(4n) { height: 9px; }
+.audio-wave-preview span:nth-child(5n) { height: 24px; }
+.audio-wave-preview span:nth-child(7n) { height: 32px; }
+
+/* About Card */
+.about-brand-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.about-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-purple);
+}
+
+.about-version {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.about-desc {
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  line-height: 1.55;
+}
+
+.about-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.about-tech-pills span {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  padding: 0.24rem 0.55rem;
+  border-radius: 7px;
+}

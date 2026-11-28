@@ -1,0 +1,7 @@
+Django==5.2.19
+mysqlclient==2.3.2
+django-cors-headers==4.9.0
+python-decouple==3.8
+faster-whisper==1.2.1
+edge-tts==7.3.1
+gTTS==2.5.4

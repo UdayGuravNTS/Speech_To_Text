@@ -1,0 +1,5 @@
+/* index.css — Minimal global reset, App.css handles the rest */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
