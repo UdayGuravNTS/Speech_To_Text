@@ -3,14 +3,16 @@ Django settings for Speech-to-Text project.
 """
 import os
 from pathlib import Path
-from decouple import config
+from decouple import Csv, config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = config('SECRET_KEY', default='django-insecure-change-me-in-production')
 DEBUG = config('DEBUG', default=True, cast=bool)
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = [
+    h.strip() for h in config('ALLOWED_HOSTS', default='*', cast=Csv()) if h.strip()
+] or ['*']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -79,7 +81,7 @@ else:
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': config('SQLITE_PATH', default=str(BASE_DIR / 'db.sqlite3')),
         }
     }
 
@@ -97,16 +99,28 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # ── CORS ─────────────────────────────────────────────────────────────────────
-# Allow Vite dev server on port 5173 (and any localhost origin during dev)
+# Allow Vite dev server during local dev + configured Vercel frontend domain(s) in production
 CORS_ALLOWED_ORIGINS = [
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
+    o.strip()
+    for o in config(
+        'CORS_ALLOWED_ORIGINS',
+        default='http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000',
+        cast=Csv(),
+    )
+    if o.strip()
+]
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r.strip() for r in config('CORS_ALLOWED_ORIGIN_REGEXES', default='', cast=Csv()) if r.strip()
 ]
 CORS_ALLOW_ALL_ORIGINS = DEBUG   # Keep True in development for convenience
 CORS_ALLOW_CREDENTIALS = True
+
+CSRF_TRUSTED_ORIGINS = [
+    o.strip() for o in config('CSRF_TRUSTED_ORIGINS', default='', cast=Csv()) if o.strip()
+]
 

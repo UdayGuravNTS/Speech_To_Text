@@ -1,0 +1,4 @@
+backend/
+*.bat
+README.md
+.env.example

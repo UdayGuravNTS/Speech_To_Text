@@ -2,7 +2,10 @@
  * api.js — Centralised service layer for Django backend REST APIs.
  */
 
-const BASE_URL = 'http://localhost:8000/api';
+const BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? 'http://localhost:8000/api' : '/api')
+).replace(/\/+$/, '');
 
 async function request(endpoint, options = {}) {
   const url = `${BASE_URL}${endpoint}`;
@@ -184,7 +187,7 @@ export function prefetchSpeech({ text, language = 'kn-IN' }) {
   if (!clean || clean.length > 4000) return;
   const key = _ttsCacheKey(clean, language);
   if (ttsBlobCache.has(key) || ttsInflightCache.has(key)) return;
-  _fetchTtsBlob({ text: clean, language }).catch(() => {});
+  _fetchTtsBlob({ text: clean, language }).catch(() => { });
 }
 
 export async function synthesizeSpeech({ text, language = 'kn-IN' }) {
