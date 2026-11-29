@@ -28,6 +28,7 @@ _whisper_lock = threading.Lock()
 _whisper_models = {}
 
 DEFAULT_STT_PROVIDER = config('STT_PROVIDER', default='whisper')
+DISABLE_LOCAL_WHISPER = config('DISABLE_LOCAL_WHISPER', default=False, cast=bool)
 WHISPER_MODEL_SIZE = config('WHISPER_MODEL_SIZE', default='small')
 WHISPER_PREVIEW_MODEL_SIZE = config('WHISPER_PREVIEW_MODEL_SIZE', default='tiny')
 WHISPER_COMPUTE_TYPE = config('WHISPER_COMPUTE_TYPE', default='int8')
@@ -78,7 +79,8 @@ def get_stt_capabilities():
 
     return {
         'default_provider': DEFAULT_STT_PROVIDER,
-        'whisper_available': whisper_available,
+        'whisper_available': False if DISABLE_LOCAL_WHISPER else whisper_available,
+        'whisper_disabled': DISABLE_LOCAL_WHISPER,
         'whisper_model': WHISPER_MODEL_SIZE,
         'gemini_configured': bool(SERVER_GEMINI_API_KEY),
         'gemini_model': GEMINI_MODEL,

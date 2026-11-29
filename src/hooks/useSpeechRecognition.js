@@ -289,8 +289,12 @@ export default function useSpeechRecognition({
     if (!stats.hasSpeech) return;
 
     const isKannada = language === 'kn-IN';
+    const previewProvider =
+      isKannada || activeProviderRef.current === 'gemini' || !import.meta.env.DEV
+        ? 'gemini'
+        : 'whisper';
     const nowMs = Date.now();
-    if (isKannada && nowMs - lastPreviewAtRef.current < 1600) {
+    if (previewProvider === 'gemini' && nowMs - lastPreviewAtRef.current < 1500) {
       return;
     }
 
@@ -306,7 +310,7 @@ export default function useSpeechRecognition({
       const res = await transcribeAudioChunk({
         blob: wavBlob,
         language,
-        provider: isKannada ? 'gemini' : 'whisper',
+        provider: previewProvider,
         quality: 'preview',
         context: liveTranscriptRef.current.slice(-120),
         geminiApiKey,
@@ -409,7 +413,9 @@ export default function useSpeechRecognition({
       setIsTranscribing(true);
       try {
         const effectiveProvider =
-          language === 'kn-IN' || providerMode === 'gemini' ? 'gemini' : providerMode;
+          language === 'kn-IN' || providerMode === 'gemini' || !import.meta.env.DEV
+            ? 'gemini'
+            : providerMode;
         const res = await transcribeAudioChunk({
           blob: wavBlob,
           language,

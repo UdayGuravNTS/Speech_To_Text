@@ -195,8 +195,14 @@ def stt_transcribe_audio(request):
             filename=audio_file.name or '',
             declared_mime=audio_file.content_type or '',
         )
-        gemini_ready = bool(api_key_override or get_stt_capabilities().get('gemini_configured'))
-        use_gemini = provider == 'gemini' or (language == 'kn-IN' and gemini_ready)
+        caps = get_stt_capabilities()
+        gemini_ready = bool(api_key_override or caps.get('gemini_configured'))
+        whisper_disabled = bool(caps.get('whisper_disabled'))
+        use_gemini = (
+            provider == 'gemini'
+            or (language == 'kn-IN' and gemini_ready)
+            or (whisper_disabled and gemini_ready)
+        )
 
         if use_gemini:
             result = None
@@ -213,17 +219,22 @@ def stt_transcribe_audio(request):
             except Exception:
                 result = None
 
-            # Fall back to self-hosted Whisper on Gemini failure OR empty final result (e.g. non-matching language)
+            # Fall back to self-hosted Whisper only when local Whisper is enabled
             if not result or (quality == 'final' and not (result.get('text') or '').strip()):
-                fallback_lang = 'auto' if (quality == 'final' and language == 'kn-IN') else language
-                result = transcribe_with_faster_whisper(
-                    audio_bytes=audio_bytes,
-                    filename=audio_file.name or 'recording.webm',
-                    language=fallback_lang,
-                    quality=quality,
-                    context=context,
-                )
-                result['provider'] = 'whisper-fallback'
+                if whisper_disabled:
+                    result = result or {'text': '', 'language': language, 'provider': 'gemini'}
+                else:
+                    fallback_lang = 'auto' if (quality == 'final' and language == 'kn-IN') else language
+                    result = transcribe_with_faster_whisper(
+                        audio_bytes=audio_bytes,
+                        filename=audio_file.name or 'recording.webm',
+                        language=fallback_lang,
+                        quality=quality,
+                        context=context,
+                    )
+                    result['provider'] = 'whisper-fallback'
+        elif whisper_disabled:
+            return _error('Local Whisper is disabled on this server and Gemini API key is not configured.', status=503)
         else:
             result = transcribe_with_faster_whisper(
                 audio_bytes=audio_bytes,
